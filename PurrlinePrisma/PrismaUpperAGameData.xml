@@ -4,8 +4,8 @@
      PrismaUpperAAssets.xml, so this file loads after it. As in the stock tanks, OuterRadius is twice the true radius
      (the true value is in the comment beside it), and the mesh keeps the true size. The outer and inner connector
      pairs let the 1 m Altair Vac sit inside the interstage. The stage is a probe core like the stock probe cores
-     (CoreCommandC_Prefab_ProbeCoreSmallA): Control, Battery, a switched 15 W avionics consumer with a status light,
-     Avionics and a radiation shield for the avionics box, all in the Components of the Part. Four RCS blocks give
+     (CoreCommandC_Prefab_ProbeCoreSmallA): Control, Antenna, Battery, a switched 15 W avionics consumer with a status
+     light, Avionics and a radiation shield for the avionics box, all in the Components of the Part. Four RCS blocks give
      attitude control in a coast and roll control in a burn.
 -->
 <Assets>
@@ -228,7 +228,12 @@
                 <CylindricalTank>
                     <LocationAsmb X="-0.05" />
                     <Material Ref="Aluminum.2014" Phase="Solid" />
-                    <Length M="2.5" />
+                    <!-- The length is 2 x 1.96 / sqrt(2), the two default domes of 0.707 times the radius, so
+                         TankGeometry.ComputeConicalTank fits both domes without scaling them. The tank then keeps
+                         its capacity of 22,149 L, its structure mass of 437.9 kg and its rated pressure. Only the
+                         tank properties read it (AsmbTankTemplate.GetTankPropertiesAsmb); the collider above is its
+                         own cylinder and the mesh does not change. -->
+                    <Length M="2.772" />
                     <!-- true geometric radius: <OuterRadius M="0.98" /> -->
                     <OuterRadius M="1.96" />
                     <WallThickness Mm="4" />
@@ -241,6 +246,15 @@
                  small stock probe core, because the stage stays in low orbit.
             -->
             <Control />
+            <!--
+                 The telemetry and command link of the launch vehicle, which it needs through orbit insertion and
+                 disposal. It has the range power of the medium stock probe core, so it reaches 500,000 km to a
+                 ground station. Without an antenna an uncrewed stage has no signal and keeps attitude control only.
+            -->
+            <Antenna>
+                <RangePower Km="1000" />
+                <RelayConsumed W="5" />
+            </Antenna>
             <Battery>
                 <MaximumCapacity J="400000" />
             </Battery>

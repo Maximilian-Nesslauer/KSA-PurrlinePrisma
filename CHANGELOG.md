@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+Works with KSA build version 2026.12.7.6067 and needs it, validated against that build. KSA 2026.12.7.6067 gives an uncrewed vehicle control only while it has a signal, so Prisma Stage 2 now has a built-in antenna with a range power of 1,000 km and a relay power of 5 W, which reaches a ground station up to 500,000 km away. The game also flattens the domes of a tank that is shorter than its two domes, so the tank length of Prisma Stage 2 is now set so that both domes fit and the tank keeps its capacity of 22,149 L, its structure mass and its rated pressure. Part IDs, shapes, colliders, masses and saved vehicles are the same as in 1.3.1. This version does not load its upper stage on older KSA builds; use 1.3.1 there.
+
 ## 1.3.1
 
 - Mark the mod as compatible with KSA 2026.11.25.5949. No functional changes.
